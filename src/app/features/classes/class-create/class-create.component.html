@@ -1,0 +1,48 @@
+
+<div class="class-create-container">
+    <div class="back-button">
+        <a routerLink="/classes" class="btn btn-secondary">
+        ← Volver a la lista
+        </a>
+    </div>
+<h2>Crear Clase</h2>
+<div class="detail-content">
+    <form (ngSubmit)="create()">
+    
+    <label>Código:</label>
+    <input [(ngModel)]="form.code" name="code" required />
+
+    <label>Nombre:</label>
+    <input [(ngModel)]="form.name" name="name" required />
+
+    <label>Salón:</label>
+    <input [(ngModel)]="form.classRoom" name="classRoom" />
+
+    <label>Hora de inicio:</label>
+    <select [(ngModel)]="form.startTime" name="startTime" required>
+    <option *ngFor="let t of timeOptions" [value]="t.value">
+        {{ t.label }}
+    </option>
+    </select>
+
+    <label>Profesor (Código, opcional):</label>
+    <input [(ngModel)]="form.teacherCode" name="teacherCode" />
+
+    <!-- DAYS SELECTOR -->
+    <div class="days-container">
+        <label>Días:</label>
+
+        <div *ngFor="let d of days">
+        <input 
+            type="checkbox"
+            [value]="d.value"
+            (change)="toggleDay(d.value, $event)"
+        />
+        {{ d.label }}
+        </div>
+    </div>
+
+    <button type="submit">Crear</button>
+    </form>
+</div>
+</div>

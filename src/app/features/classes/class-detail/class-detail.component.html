@@ -1,0 +1,141 @@
+<!-- src/app/features/classes/class-detail/class-detail.component.html -->
+
+<div class="class-detail-container">
+  <!-- Back Button -->
+  <div class="back-button">
+    <a routerLink="/classes" class="btn btn-secondary">
+      ← Volver a la lista
+    </a>
+  </div>
+
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando detalles...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error) {
+    <div class="error-message">
+      <span class="icon">⚠️</span>
+      {{ error }}
+    </div>
+  }
+
+  <!-- Class Details -->
+  @if (!loading && !error && schoolClass) {
+    <div class="detail-content">
+      <!-- Header -->
+      <div class="class-header">
+        <div class="title-section">
+          <h1>{{ schoolClass.name }}</h1>
+          <span class="code-badge">{{ schoolClass.code }}</span>
+          @if (!hasTeacher()) {
+            <span class="status-badge unassigned">Sin profesor asignado</span>
+          }
+          @if (hasTeacher()) {
+            <span class="status-badge assigned">Profesor asignado</span>
+          }
+        </div>
+      </div>
+
+      <!-- Main Info Cards -->
+      <div class="info-grid">
+        <!-- Schedule Card -->
+        <div class="info-card">
+          <div class="card-icon">📅</div>
+          <div class="card-content">
+            <h3>Horario</h3>
+            <p class="primary-info">{{ formatTimeRange(schoolClass.startTime, schoolClass.endTime) }}</p>
+            <p class="secondary-info">{{ formatDays(schoolClass.days) }}</p>
+            <div class="days-list">
+              @for (day of getDaysList(schoolClass.days); track day) {
+                <span class="day-badge">{{ day }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Card -->
+        <div class="info-card">
+          <div class="card-icon">🏫</div>
+          <div class="card-content">
+            <h3>Ubicación</h3>
+            <p class="primary-info">{{ schoolClass.classroom }}</p>
+            <p class="secondary-info">Salón de clases</p>
+          </div>
+        </div>
+
+        <!-- Teacher Card -->
+        <div class="info-card" [class.warning]="!hasTeacher()">
+          <div class="card-icon">👨‍🏫</div>
+          <div class="card-content">
+            <h3>Profesor</h3>
+            @if (hasTeacher()) {
+              <p class="primary-info">{{ schoolClass.teacherName }}</p>
+              <p class="secondary-info">Código: {{ schoolClass.teacherCode }}</p>
+            }
+            @if (!hasTeacher()) {
+              <p class="primary-info warning-text">Sin asignar</p>
+              <p class="secondary-info">Pendiente de asignación</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Information -->
+      <div class="details-section">
+        <h2>Información Detallada</h2>
+        
+        <div class="details-table">
+          <div class="detail-row">
+            <span class="detail-label">Código de Clase:</span>
+            <span class="detail-value">{{ schoolClass.code }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Nombre Completo:</span>
+            <span class="detail-value">{{ schoolClass.name }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Salón:</span>
+            <span class="detail-value">{{ schoolClass.classroom }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Hora de Inicio:</span>
+            <span class="detail-value">{{ schoolClass.startTime }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Hora de Finalización:</span>
+            <span class="detail-value">{{ schoolClass.endTime }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Duración:</span>
+            <span class="detail-value">2 horas</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Días de la Semana:</span>
+            <span class="detail-value">{{ formatDays(schoolClass.days) }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Estado del Profesor:</span>
+            <span class="detail-value" [class.warning-text]="!hasTeacher()">
+              {{ hasTeacher() ? 'Asignado' : 'Pendiente' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-section">
+        <a routerLink="/classes" class="btn btn-secondary">
+          Volver a la lista
+        </a>
+        <a [routerLink]="['/classes', schoolClass.code, 'manage']" class="btn btn-primary">
+          Gestionar Clase
+        </a>
+      </div>
+    </div>
+  }
+</div>

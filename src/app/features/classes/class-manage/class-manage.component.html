@@ -1,0 +1,135 @@
+<!-- src/app/features/classes/class-manage/class-manage.component.html -->
+
+<div class="class-manage-container">
+  <!-- Back Button -->
+  <div class="back-button">
+    <a [routerLink]="['/classes', schoolClass?.code]" class="btn btn-secondary">
+      ← Volver a detalles
+    </a>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading && !schoolClass" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <span class="icon">✓</span>
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <span class="icon">⚠️</span>
+    {{ error }}
+  </div>
+
+  <!-- Class Management -->
+  <div *ngIf="schoolClass" class="manage-content">
+    <!-- Header -->
+    <div class="manage-header">
+      <h1>Gestionar Clase</h1>
+      <div class="class-info">
+        <span class="code-badge">{{ schoolClass.code }}</span>
+        <span class="class-name">{{ schoolClass.name }}</span>
+      </div>
+      <p class="class-schedule">
+        {{ formatTimeRange(schoolClass.startTime, schoolClass.endTime) }} • 
+        {{ formatDays(schoolClass.days) }} • 
+        {{ schoolClass.classroom }}
+      </p>
+    </div>
+
+    <!-- Management Grid -->
+    <div class="management-grid">
+      <!-- Assign Teacher Card -->
+      <div class="management-card">
+        <div class="card-header">
+          <div class="card-icon">👨‍🏫</div>
+          <h2>Asignar Profesor</h2>
+        </div>
+
+        <div class="current-status" *ngIf="hasTeacher()">
+          <span class="status-label">Profesor Actual:</span>
+          <span class="status-value">{{ schoolClass.teacherName }}</span>
+          <span class="status-code">({{ schoolClass.teacherCode }})</span>
+        </div>
+
+        <div class="current-status warning" *ngIf="!hasTeacher()">
+          <span class="status-label">Estado:</span>
+          <span class="status-value">Sin profesor asignado</span>
+        </div>
+
+        <form (ngSubmit)="assignTeacher()" class="management-form">
+          <div class="form-group">
+            <label for="teacherCode">Código del Profesor:</label>
+            <input
+              type="text"
+              id="teacherCode"
+              [(ngModel)]="teacherCode"
+              name="teacherCode"
+              placeholder="Ej: TCH001"
+              class="form-input"
+              [disabled]="loading"
+              required
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="loading || !teacherCode.trim()">
+            <span *ngIf="!loading">{{ hasTeacher() ? 'Reasignar Profesor' : 'Asignar Profesor' }}</span>
+            <span *ngIf="loading">Procesando...</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Enroll Student Card -->
+      <div class="management-card">
+        <div class="card-header">
+          <div class="card-icon">👨‍🎓</div>
+          <h2>Inscribir Estudiante</h2>
+        </div>
+
+        <p class="card-description">
+          Ingrese el código del estudiante para inscribirlo en esta clase.
+        </p>
+
+        <form (ngSubmit)="enrollStudent()" class="management-form">
+          <div class="form-group">
+            <label for="studentCode">Código del Estudiante:</label>
+            <input
+              type="text"
+              id="studentCode"
+              [(ngModel)]="studentCode"
+              name="studentCode"
+              placeholder="Ej: 20212020127"
+              class="form-input"
+              [disabled]="loading"
+              required
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="loading || !studentCode.trim()">
+            <span *ngIf="!loading">Inscribir Estudiante</span>
+            <span *ngIf="loading">Procesando...</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <a [routerLink]="['/classes', schoolClass.code]" class="btn btn-secondary">
+        Volver a detalles
+      </a>
+      <a routerLink="/classes" class="btn btn-secondary">
+        Volver a la lista
+      </a>
+    </div>
+  </div>
+</div>

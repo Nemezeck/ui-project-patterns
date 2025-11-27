@@ -1,0 +1,73 @@
+<!-- src/app/features/classes/class-list/class-list.component.html -->
+
+<div class="student-list-container">
+  <div class="header">
+    <h2>Estudiantes</h2>
+    <a routerLink="/students/create" class="btn btn-primary">
+      <span class="icon">+</span>
+      Agregar nuevo estudiante
+    </a>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="onSearchChange()"
+        placeholder="Buscar por código, o nombre..."
+        class="search-input"
+      />
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando estudiantes...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-message">
+    <span class="icon">⚠️</span>
+    {{ error }}
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && filteredStudents.length === 0" class="empty-state">
+    <p>No se encontraron estudiantes</p>
+    <a routerLink="/students/create" class="btn btn-secondary">Crear un estudiante</a>
+  </div>
+
+  <!-- Classes Table -->
+  <div *ngIf="!loading && !error && filteredStudents.length > 0" class="table-container">
+    <table class="classes-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Semestre</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of filteredStudents; trackBy: trackByCode">
+          <td class="code">{{ c.code }}</td>
+          <td class="name">{{ c.name }}</td>
+          <td class="semestre">{{ c.currentYear }}</td>
+          <td class="actions">
+            <a [routerLink]="['/students', c.code]" class="btn btn-sm btn-secondary">
+              Ver detalles
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary -->
+  <div *ngIf="!loading && !error && filteredStudents.length > 0" class="summary">
+    <p>Mostrando {{ filteredStudents.length }} de {{ students.length }} estudiantes</p>
+  </div>
+</div>

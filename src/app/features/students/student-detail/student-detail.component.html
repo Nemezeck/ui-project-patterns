@@ -1,0 +1,50 @@
+<div class="student-detail-container">
+
+  <a routerLink="/students" class="back">&larr; Regresar</a>
+
+  <h2>Estudiante: {{ student?.name }}</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="student && !loading">
+
+    <div class="info-card">
+      <p><strong>Codigo:</strong> {{ student.code }}</p>
+      <p><strong>Nombre:</strong> {{ student.name }}</p>
+    </div>
+
+    <h3>Horario semanal</h3>
+
+    <!-- WEEKLY GRID -->
+    <div class="calendar-grid">
+
+      <!-- DAYS: 1=Mon ... 5=Fri -->
+      <div class="day-column" *ngFor="let day of [1,2,3,4,5]">
+
+        <h4 class="day-title">
+          {{ ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes'][day-1] }}
+        </h4>
+
+        <!-- CLASSES ON THIS DAY -->
+        <div 
+          class="class-card"
+          *ngFor="let c of getClassesForDay(day)"
+        >
+          <div class="class-name">{{ c.className }}</div>
+          <div class="class-room">Aula: {{ c.classroom }}</div>
+          <div class="class-time">
+            {{ formatTimeRange(c.startTime, c.endTime) }}
+          </div>
+        </div>
+
+        <!-- if no classes -->
+        <p class="empty" *ngIf="getClassesForDay(day).length === 0">
+          No tiene asignado horario
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>

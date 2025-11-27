@@ -1,0 +1,37 @@
+.calendar-grid {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.day-column {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+  flex: 1;
+  min-height: 300px;
+  border: 1px solid #e5e7eb;
+}
+
+.day-title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.class-block {
+  background: #e0ecff;
+  border-left: 4px solid #3b82f6;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.class-name {
+  font-weight: bold;
+}
+
+.empty {
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 0.5rem;
+}

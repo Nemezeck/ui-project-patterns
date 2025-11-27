@@ -1,0 +1,114 @@
+<!-- src/app/features/classes/class-list/class-list.component.html -->
+
+<div class="class-list-container">
+  <div class="header">
+    <h2>Clases</h2>
+    <a routerLink="/classes/create" class="btn btn-primary">
+      <span class="icon">+</span>
+      Crear nueva clase
+    </a>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="onSearchChange()"
+        placeholder="Buscar por código, nombre, salón o profesor..."
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-buttons">
+      <button 
+        [class.active]="filterBy === 'all'"
+        (click)="filterBy = 'all'; onFilterChange()"
+        class="filter-btn">
+        Todas
+      </button>
+      <button 
+        [class.active]="filterBy === 'assigned'"
+        (click)="filterBy = 'assigned'; onFilterChange()"
+        class="filter-btn">
+        Con profesor
+      </button>
+      <button 
+        [class.active]="filterBy === 'unassigned'"
+        (click)="filterBy = 'unassigned'; onFilterChange()"
+        class="filter-btn">
+        Sin profesor
+      </button>
+      <button 
+        [class.active]="filterBy === 'morning'"
+        (click)="filterBy = 'morning'; onFilterChange()"
+        class="filter-btn">
+        Mañana
+      </button>
+      <button 
+        [class.active]="filterBy === 'mwf'"
+        (click)="filterBy = 'mwf'; onFilterChange()"
+        class="filter-btn">
+        Lun/Mié/Vie
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando clases...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-message">
+    <span class="icon">⚠️</span>
+    {{ error }}
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && filteredClasses.length === 0" class="empty-state">
+    <p>No se encontraron clases</p>
+    <a routerLink="/classes/create" class="btn btn-secondary">Crear la primera clase</a>
+  </div>
+
+  <!-- Classes Table -->
+  <div *ngIf="!loading && !error && filteredClasses.length > 0" class="table-container">
+    <table class="classes-table">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Salón</th>
+          <th>Horario</th>
+          <th>Días</th>
+          <th>Profesor</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of filteredClasses; trackBy: trackByCode" [class.unassigned]="!hasTeacher(c)">
+          <td class="code">{{ c.code }}</td>
+          <td class="name">{{ c.name }}</td>
+          <td class="classroom">{{ c.classroom }}</td>
+          <td class="time">{{ formatTimeRange(c.startTime, c.endTime) }}</td>
+          <td class="days">{{ formatDays(c.days) }}</td>
+          <td class="teacher" [class.no-teacher]="!hasTeacher(c)">
+            {{ getTeacherDisplay(c) }}
+          </td>
+          <td class="actions">
+            <a [routerLink]="['/classes', c.code]" class="btn btn-sm btn-secondary">
+              Ver detalles
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary -->
+  <div *ngIf="!loading && !error && filteredClasses.length > 0" class="summary">
+    <p>Mostrando {{ filteredClasses.length }} de {{ classes.length }} clases</p>
+  </div>
+</div>
